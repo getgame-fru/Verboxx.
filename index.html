@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VR Box - انغمس في العالم الافتراضي</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --main-color: #6f42c1;
+            --secondary-color: #20c997;
+            --dark-color: #2a2a3c;
+            --light-color: #f8f9fa;
+        }
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background-color: #fafafa;
+            color: #333;
+        }
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('https://i.postimg.cc/G8CZhPzk/IMG-20250124-194351-087.jpg') no-repeat center center/cover;
+            color: white;
+            padding: 150px 0;
+            text-align: center;
+        }
+        .btn-primary {
+            background-color: var(--main-color);
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: scale(1.05);
+        }
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white !important;
+            font-weight: bold;
+            padding: 15px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+            transform: scale(1.05);
+            text-decoration: none;
+            color: white;
+        }
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--main-color);
+            margin-bottom: 1rem;
+        }
+        .product-image {
+            border-radius: 10px;
+            transition: transform 0.3s;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        .product-image:hover {
+            transform: scale(1.03);
+        }
+        .price-tag {
+            font-size: 2.5rem;
+            color: var(--main-color);
+            font-weight: bold;
+        }
+        .shipping-note {
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        .guarantee-section {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0;
+        }
+        .testimonial-card {
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin: 10px;
+            background: white;
+        }
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+        }
+        .section-title {
+            position: relative;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--secondary-color);
+            margin: 10px auto;
+        }
+        .gallery-section {
+            background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), url('https://i.postimg.cc/vcNk6w38/IMG-20250124-194351-090.jpg') fixed center center/cover;
+            padding: 80px 0;
+        }
+        .cta-section {
+            background: linear-gradient(rgba(111,66,193,0.8), rgba(32,201,151,0.8)), url('https://i.postimg.cc/JtmL18d9/IMG-20250124-194351-088.jpg') fixed center center/cover;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        .order-modal .modal-content {
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        .order-modal .modal-header {
+            background-color: var(--main-color);
+            color: white;
+            border-bottom: none;
+        }
+        .order-modal .modal-footer {
+            border-top: none;
+            background-color: #f8f9fa;
+        }
+        .form-control:focus {
+            border-color: var(--main-color);
+            box-shadow: 0 0 0 0.25rem rgba(111, 66, 193, 0.25);
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#" style="color: var(--main-color);">
+                <i class="fa-solid fa-vr-cardboard me-2"></i>VR Box
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#features">المميزات</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">معرض الصور</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonials">آراء العملاء</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">اطلب الآن</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- قسم البطل الرئيسي -->
+    <section class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-4">انغمس في عالم آخر مع VR Box</h1>
+            <p class="lead mb-4">تجربة واقع افتراضي لا تُنسى لألعاب الفيديو، الأفلام، والمغامرات التفاعلية.</p>
+            <div class="price-tag mb-2">149 درهم</div>
+            <div class="shipping-note">شحن مجاني | دفع عند الاستلام | مدة التوصيل 48 ساعة</div>
+            <button type="button" class="btn btn-whatsapp mt-3" data-bs-toggle="modal" data-bs-target="#orderModal">
+                <i class="fab fa-whatsapp me-2"></i> اطلب الآن
+            </button>
+        </div>
+    </section>
+
+    <!-- قسم المميزات -->
+    <section id="features" class="py-5">
+        <div class="container">
+            <h2 class="text-center section-title">لماذا تختار VR Box؟</h2>
+            <div class="row text-center">
+                <div class="col-md-4 mb-4">
+                    <div class="feature-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                    <h4>متوافق مع جميع الهواتف</h4>
+                    <p>يتناسب مع معظم الهواتف الذكية بما في ذلك Redmi Note 9 5G وآيفون وسامسونج</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-icon"><i class="fa-solid fa-vr-cardboard"></i></div>
+                    <h4>تجربة غامرة</h4>
+                    <p>عدسات عالية الجودة تمنحك رؤية 360 درجة بانعكاسات منخفضة ووضوح مذهل</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-icon"><i class="fa-solid fa-couch"></i></div>
+                    <h4>تصميم مريح</h4>
+                    <p>حزام رأس قابل للتعديل ووسائد عين ناعمة تمنحك راحة طويلة الأمد</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- معرض الصور -->
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <h2 class="text-center section-title">اكتشف VR Box</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4"><img src="https://i.postimg.cc/G8CZhPzk/IMG-20250124-194351-087.jpg" class="product-image" alt="VR Box من الداخل"></div>
+                <div class="col-md-6 mb-4"><img src="https://i.postimg.cc/JtmL18d9/IMG-20250124-194351-088.jpg" class="product-image" alt="VR Box من الأمام"></div>
+                <div class="col-md-6 mb-4"><img src="https://i.postimg.cc/v42jfFhH/IMG-20250124-194351-089.jpg" class="product-image" alt="VR Box من الجانب"></div>
+                <div class="col-md-6 mb-4"><img src="https://i.postimg.cc/vcNk6w38/IMG-20250124-194351-090.jpg" class="product-image" alt="VR Box مريح للاستخدام"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الآراء -->
+    <section id="testimonials" class="py-5">
+        <div class="container">
+            <h2 class="text-center section-title">ماذا يقول عملاؤنا؟</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="testimonial-card">
+                        <div class="text-warning mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p>"تجربة مذهلة! شاهدت فيلمًا وكأني في سينما حقيقية. الشحن كان سريعًا والمنتج ذو جودة عالية."</p>
+                        <cite>- أحمد س.</cite>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="testimonial-card">
+                        <div class="text-warning mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p>"اشتريته لألعاب VR وكانت تجربة رائعة. سعره معقول مقارنة بالجودة."</p>
+                        <cite>- فاطمة ع.</cite>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="testimonial-card">
+                        <div class="text-warning mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                        <p>"مريح جدًا حتى مع النظارات. التعديلات سهلة والرؤية واضحة. أوصي به بشدة."</p>
+                        <cite>- خالد م.</cite>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الدعوة للشراء -->
+    <section class="cta-section">
+        <div class="container text-center">
+            <h3 class="mb-4">اطلب الآن واحصل على تجربة الواقع الافتراضي</h3>
+            <div class="price-tag mb-2">149 درهم فقط</div>
+            <div class="shipping-note mb-3">شحن مجاني | دفع عند الاستلام | مدة التوصيل 48 ساعة</div>
+            <button type="button" class="btn btn-whatsapp" data-bs-toggle="modal" data-bs-target="#orderModal">
+                <i class="fab fa-whatsapp me-2"></i> اطلب الآن
+            </button>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer id="contact" class="py-4" style="background-color: var(--dark-color); color: white;">
+        <div class="container text-center">
+            <h4 class="mb-3">جاهز لبدء رحلتك في الواقع الافتراضي؟</h4>
+            <p class="mb-3">تواصل معنا عبر الواتساب للطلب أو الاستفسار</p>
+            <button type="button" class="btn btn-whatsapp" data-bs-toggle="modal" data-bs-target="#orderModal">
+                <i class="fab fa-whatsapp me-2"></i> 0684706303
+            </button>
+            <p class="mt-4">© 2023 VR Box. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- نافذة الطلب -->
+    <div class="modal fade order-modal" id="orderModal" tabindex="-1" aria-labelledby="orderModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="orderModalLabel">اطلب VR Box الآن</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="orderForm">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">الاسم الكامل</label>
+                            <input type="text" class="form-control" id="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">رقم الهاتف</label>
+                            <input type="tel" class="form-control" id="phone" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="address" class="form-label">العنوان الكامل</label>
+                            <textarea class="form-control" id="address" rows="3" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="city" class="form-label">المدينة</label>
+                            <input type="text" class="form-control" id="city" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">الكمية المطلوبة</label>
+                            <div class="d-flex">
+                                <button type="button" class="btn btn-secondary" id="decreaseQty">-</button>
+                                <input type="number" class="form-control mx-2 text-center" id="quantity" value="1" min="1" readonly>
+                                <button type="button" class="btn btn-secondary" id="increaseQty">+</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn btn-whatsapp" id="submitOrder">إتمام الطلب عبر واتساب</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // إدارة زيادة ونقصان الكمية
+        document.getElementById('increaseQty').addEventListener('click', function() {
+            const quantityInput = document.getElementById('quantity');
+            quantityInput.value = parseInt(quantityInput.value) + 1;
+        });
+
+        document.getElementById('decreaseQty').addEventListener('click', function() {
+            const quantityInput = document.getElementById('quantity');
+            if (parseInt(quantityInput.value) > 1) {
+                quantityInput.value = parseInt(quantityInput.value) - 1;
+            }
+        });
+
+        // إرسال الطلب عبر واتساب
+        document.getElementById('submitOrder').addEventListener('click', function() {
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            const city = document.getElementById('city').value;
+            const quantity = document.getElementById('quantity').value;
+
+            if (!name || !phone || !address || !city) {
+                alert('يرجى ملء جميع الحقول المطلوبة');
+                return;
+            }
+
+            const message = `مرحباً، أريد طلب VR Box\nالاسم: ${name}\nالهاتف: ${phone}\nالعنوان: ${address}\nالمدينة: ${city}\nالكمية: ${quantity}`;
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/2120684706303?text=${encodedMessage}`;
+            
+            window.open(whatsappURL, '_blank');
+            
+            // إغلاق النافذة بعد إرسال الطلب
+            const orderModal = bootstrap.Modal.getInstance(document.getElementById('orderModal'));
+            orderModal.hide();
+        });
+
+        // فتح النافذة عند النقر على أي رابط في القائمة
+        document.querySelectorAll('a[href="#contact"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const orderModal = new bootstrap.Modal(document.getElementById('orderModal'));
+                orderModal.show();
+            });
+        });
+    </script>
+</body>
+</html>
